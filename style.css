@@ -169,5 +169,22 @@ label{
 #boxbox{
     overflow-x: auto;
     height: 370px;
-    border: 10px solid;
+    overflow-y: auto;
+}
+#delp{
+    display: flex;
+    justify-content: center;
+}
+#delp button{
+    width: 200px;
+    justify-content: center;
+    margin: 5px;
+    height: 35px;
+    border-radius: 5px;
+    border: none;
+    outline: none;
+}
+.selected{
+    background-color: pink;
+    font-size: 28px;
 }

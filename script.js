@@ -4,7 +4,7 @@ const arrow = document.getElementById("arrow");
 
 let dooropen = false
 
-const participants = [];
+const participant = [];
 function pull(){
     if(dooropen === false){
         main.style.transform = "translateX(0)";
@@ -27,23 +27,84 @@ const birth = document.getElementById("Birth");
 const prof = document.getElementById("boxbox")
 const li1 = document.getElementById("part1")
 let selectedItem = null;
+
 function create(){
     if(!last.value || !first.value || !middle.value){
         alert("Fill all the inputs")
         return
     }
-    const myli = document.createElement("li");
-    newlast = last.value
+
     newbirth = new Date(birth.value).getFullYear();
-    age = 2026 - newbirth
-    myli.textContent = `${last.value} ${first.value} ${middle.value} ${birth.value} ${age}`
-    myli.addEventListener("click", () => {
-        document.querySelector("#boxbox li").forEach(li =>{
-            li.style.backgroundColor = "white"
+    const age = 2026 - newbirth
+
+    const participants = {
+        Last:last.value,
+        First:first.value,
+        Middle:middle.value,
+        Birth:birth.value,
+        Age:age
+    };
+
+    participant.push(participants)
+
+    console.log(participants)
+    const myli = document.createElement("li");
+    
+    myli.textContent = `${participants.Last} ${participants.First} ${participants.Middle} ${participants.Birth} ${participants.Age}`;
+    myli.style.cursor = "pointer";
+    myli.style.listStyle = "none";
+
+    myli.addEventListener("click",()=>{
+        document.querySelectorAll("#boxbox li").forEach(li =>{
+            li.classList.remove("selected");
         });
 
         selectedItem = myli;
+
+        myli.classList.add("selected");
+
+        last.value = participants.Last;
+        first.value = participants.First;
+        middle.value = participants.Middle;
+        birth.value = participants.Birth;
+
     });
 
+    last.value = "  ";
+    first.value = "  ";
+    middle.value = "  ";
+    birth.value = "  ";
+
+    last.focus()
     prof.append(myli);
+}
+function deletes(){
+    if(selectedItem){
+        selectedItem.remove();
+    }
+}
+function updates(){
+
+    if(!selectedItem){
+        alert("Please select first to update data");
+        return;
+    }
+
+    const ages = 2026 - new Date(birth.value).getFullYear();
+
+    selectedItem.textContent = `${last.value} ${first.value} ${middle.value} ${birth.value} ${ages}`;
+
+    alert("Updated Successfully");
+
+    selectedItem.classList.remove("selected");
+    selectedItem = null;
+
+    last.value = "  ";
+    first.value = "  ";
+    middle.value = "  ";
+    birth.value = "  ";
+
+    last.focus();
+
+    
 }
